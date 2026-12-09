@@ -1,0 +1,80 @@
+{
+  "info": {
+    "name": "Microservices Order Processing System",
+    "description": "End-to-end Postman collection for Product Service (8081), Order Service (8082), and AWS ECS Shipping Service (8083).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "productUrl", "value": "http://localhost:8081" },
+    { "key": "orderUrl", "value": "http://localhost:8082" },
+    { "key": "shippingUrl", "value": "http://18.188.125.181:8083" }
+  ],
+  "item": [
+    {
+      "name": "1. Create Product (Laptop, qty=10)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Laptop\",\n  \"price\": 999.99,\n  \"quantity\": 10\n}"
+        },
+        "url": "{{productUrl}}/api/products"
+      }
+    },
+    {
+      "name": "2. Create Order (productId=1, qty=2)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"productId\": 1,\n  \"quantity\": 2,\n  \"shippingAddress\": \"123 Main Street, Arlington, VA\"\n}"
+        },
+        "url": "{{orderUrl}}/api/orders"
+      }
+    },
+    {
+      "name": "3. Verify Final Order (CONFIRMED + shipmentId)",
+      "request": {
+        "method": "GET",
+        "url": "{{orderUrl}}/api/orders/1001"
+      }
+    },
+    {
+      "name": "4. Verify Product Inventory (qty=8)",
+      "request": {
+        "method": "GET",
+        "url": "{{productUrl}}/api/products/1"
+      }
+    },
+    {
+      "name": "5. Verify Shipment on AWS ECS",
+      "request": {
+        "method": "GET",
+        "url": "{{shippingUrl}}/api/shipments/5001"
+      }
+    },
+    {
+      "name": "6. Get All Products",
+      "request": {
+        "method": "GET",
+        "url": "{{productUrl}}/api/products"
+      }
+    },
+    {
+      "name": "7. Get All Orders",
+      "request": {
+        "method": "GET",
+        "url": "{{orderUrl}}/api/orders"
+      }
+    },
+    {
+      "name": "8. Get All Shipments on AWS ECS",
+      "request": {
+        "method": "GET",
+        "url": "{{shippingUrl}}/api/shipments"
+      }
+    }
+  ]
+}
