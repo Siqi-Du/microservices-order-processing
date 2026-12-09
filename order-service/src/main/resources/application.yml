@@ -22,4 +22,4 @@ kafka:
 
 shipping:
   service:
-    base-url: ${SHIPPING_SERVICE_BASE_URL:http://localhost:8083}
+    base-url: ${SHIPPING_SERVICE_BASE_URL:http://18.188.125.181:8083}
