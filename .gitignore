@@ -1,0 +1,26 @@
+# Maven
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+
+# IDEs
+.idea/
+*.iml
+.vscode/
+.DS_Store
+
+# Logs
+*.log
+
+# AWS & Secrets - NEVER commit credentials
+.env
+*.pem
+*.key
+.aws/
+credentials
+
+# Assignment PDF
+*.pdf
